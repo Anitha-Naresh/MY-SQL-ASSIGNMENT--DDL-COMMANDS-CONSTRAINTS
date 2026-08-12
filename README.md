@@ -148,7 +148,7 @@ CHECK
 
 Validates values entered into the table.
 
-CHECK (gender IN ('M', 'F'))
+CHECK (gender IN ('MALE', 'FEMALE'))
 CHECK (age >= 18)
 DEFAULT
 

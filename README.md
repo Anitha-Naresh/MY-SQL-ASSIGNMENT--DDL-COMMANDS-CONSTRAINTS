@@ -1,117 +1,248 @@
+Project Title
 
-1. Project Title
 Employee Database Management System Using MySQL DDL Commands and Constraints
-2. Problem Statement
-The objective of this project is to design and create an Employee Database using MySQL. The database stores information about employees, departments, and locations.
-The project focuses on using DDL (Data Definition Language) commands to create and manage database objects and applying appropriate constraints to maintain data accuracy, consistency, and integrity.
-The database should ensure that employee records are properly connected to their respective departments and locations, while preventing invalid, duplicate, or missing data.
-3. Database Details
+
+Problem Statement
+
+The objective of this project is to design and manage an Employee Database using MySQL DDL commands and constraints.
+
+The database is designed to store and manage information about:
+
+Departments
+Locations
+Employees
+
+The project demonstrates how SQL can be used to create, modify, and manage database tables while maintaining data integrity, accuracy, and consistency through appropriate constraints.
+
+Objectives
+
+The main objectives of this project are:
+
+To create an Employee database using MySQL.
+To create Departments, Locations, and Employees tables.
+To apply appropriate primary and foreign key relationships.
+To use DDL commands for modifying database structures.
+To implement constraints for maintaining data integrity.
+To test different constraints using SQL queries.
+To understand database verification and table structure commands.
+Database Details
+
 Database Name: employee
-The database contains three main tables:
-Departments: Stores information about different departments.
+
+Tables Used
+1. Departments
+
+Stores information about company departments.
+
 Column	Data Type	Constraint
 department_id	INT	PRIMARY KEY
 department_name	VARCHAR(100)	NOT NULL, UNIQUE
-Locations: Stores information about company locations.
+2. Locations
+
+Stores information about company locations.
+
 Column	Data Type	Constraint
 location_id	INT	AUTO_INCREMENT, PRIMARY KEY
 location_name	VARCHAR(100)	NOT NULL, UNIQUE
-Employees: Stores employee information.
+3. Employees
+
+Stores employee details.
+
 Column	Data Type	Constraint
 employee_id	INT	PRIMARY KEY
 employee_name	VARCHAR(100)	NOT NULL
-gender	CHAR(1)	CHECK (M/F)
-age	INT	CHECK (>=18)
+gender	CHAR(1)	CHECK
+age	INT	CHECK
 hire_date	DATE	DEFAULT CURRENT_DATE
 designation	VARCHAR(200)	—
 salary	DECIMAL(10,2)	—
 department_id	INT	FOREIGN KEY
 location_id	INT	FOREIGN KEY
+SQL Concepts Used
 
-4. List of SQL Concepts Used
-The following MySQL concepts were used in this project:
-1.CREATE DATABASE 
-2.USE 
-3.CREATE TABLE 
-4.PRIMARY KEY 
-5.FOREIGN KEY 
-6.NOT NULL 
-7.UNIQUE 
-8.CHECK 
-9.DEFAULT 
-10.AUTO_INCREMENT 
-11.ALTER TABLE 
-12.ADD COLUMN 
-13.MODIFY COLUMN 
-14.DROP COLUMN 
-15.RENAME COLUMN 
-16.RENAME TABLE 
-17.TRUNCATE TABLE 
-18.DROP TABLE 
-19.DROP DATABASE 
-20.INSERT INTO 
-21.SELECT 
-22.SHOW DATABASES 
-23.SHOW TABLES 
-24.DESCRIBE 
-25.SHOW CREATE TABLE 
-5. Query Explanations
+The following SQL concepts were used in this project:
+
+CREATE DATABASE
+USE
+CREATE TABLE
+ALTER TABLE
+ADD COLUMN
+MODIFY COLUMN
+DROP COLUMN
+RENAME COLUMN
+RENAME TABLE
+TRUNCATE TABLE
+DROP TABLE
+DROP DATABASE
+PRIMARY KEY
+FOREIGN KEY
+NOT NULL
+UNIQUE
+CHECK
+DEFAULT
+AUTO_INCREMENT
+INSERT INTO
+SELECT
+SHOW DATABASES
+SHOW TABLES
+DESCRIBE
+SHOW CREATE TABLE
+Tools & Technologies Used
+Database: MySQL
+SQL Client: MySQL Workbench
+Language: SQL
+Operating System: Windows
+DDL Commands Implemented
 Database Creation
 CREATE DATABASE employee;
 USE employee;
-Creates the employee database and selects it for use.
 Table Creation
-CREATE TABLE Departments (...);CREATE TABLE Locations (...);CREATE TABLE Employees (...);
-Creates the three required tables.
-Primary Key
-department_id INT PRIMARY KEY
-Uniquely identifies each department.
 
+Three tables were created:
 
-NOT NULL
-department_name VARCHAR(100) NOT NULL
-Prevents missing department names.
-UNIQUE
-department_name VARCHAR(100) UNIQUE
-Prevents duplicate department names.
-AUTO_INCREMENT
-location_id INT AUTO_INCREMENT PRIMARY KEY
-Automatically generates a new location ID.
-CHECK
-CHECK (gender IN ('M', 'F'))
-Allows only M or F as gender values.
-CHECK (age >= 18)
-Ensures that an employee's age is at least 18.
-DEFAULT
-hire_date DATE DEFAULT (CURRENT_DATE)
-Automatically assigns the current date when no hire date is provided.
-FOREIGN KEY
-FOREIGN KEY (department_id)REFERENCES Departments(department_id)
-Connects employees with valid departments.
-FOREIGN KEY (location_id)REFERENCES Locations(location_id)
-Connects employees with valid locations.
+Departments
+Locations
+Employees
 ALTER TABLE
-Used to modify an existing table.
-For example:
-ALTER TABLE EmployeesADD COLUMN email VARCHAR(150);
-Adds an email column.
 
+The Employees table was modified using:
+
+Adding an email column
+Modifying the designation column
+Dropping the age column
+Renaming the hire date column
+RENAME
+
+Tables were renamed using the RENAME TABLE command.
 
 TRUNCATE
-TRUNCATE TABLE Employees;
-Removes all records while keeping the table structure.
+
+The Employees table was truncated to remove all records while keeping its structure.
+
 DROP
-DROP TABLE Employees;
-Deletes the Employees table completely.
-DROP DATABASE employee;
-Deletes the entire database.
-INSERT
-INSERT INTO Employees (...)VALUES (...);
-Adds employee records to the database.
-SELECT
+
+The Employees table and Employee database were dropped as part of the DDL practice.
+
+Constraints Implemented
+Primary Key
+
+Used to uniquely identify records.
+
+department_id INT PRIMARY KEY
+NOT NULL
+
+Prevents missing values.
+
+department_name VARCHAR(100) NOT NULL
+UNIQUE
+
+Prevents duplicate values.
+
+department_name VARCHAR(100) UNIQUE
+AUTO_INCREMENT
+
+Automatically generates location IDs.
+
+location_id INT AUTO_INCREMENT PRIMARY KEY
+CHECK
+
+Validates values entered into the table.
+
+CHECK (gender IN ('M', 'F'))
+CHECK (age >= 18)
+DEFAULT
+
+Automatically assigns the current date when no hire date is provided.
+
+hire_date DATE DEFAULT (CURRENT_DATE)
+FOREIGN KEY
+
+Establishes relationships between tables.
+
+FOREIGN KEY (department_id)
+REFERENCES Departments(department_id)
+FOREIGN KEY (location_id)
+REFERENCES Locations(location_id)
+Sample Data
+
+The following departments were inserted:
+
+Human Resources
+Finance
+Information Technology
+Marketing
+
+The following locations were inserted:
+
+Chennai
+Bangalore
+Hyderabad
+Mumbai
+
+Sample employees included:
+
+Employee ID	Employee Name	Designation	Salary
+101	Arun Kumar	Data Analyst	55,000
+102	Priya Sharma	HR Executive	48,000
+103	Rahul Singh	Financial Analyst	65,000
+104	Sneha Reddy	Marketing Executive	52,000
+105	Vikram Raj	Business Analyst	58,000
+Constraint Testing
+
+The following constraints were tested:
+
+Duplicate department name
+NULL department name
+Duplicate location name
+NULL employee name
+Invalid gender
+Employee age below 18
+Invalid department ID
+Default current date for hire date
+
+For example, the following query tests the UNIQUE constraint:
+
+INSERT INTO Departments
+(department_id, department_name)
+VALUES
+(5, 'Finance');
+
+Since Finance already exists, MySQL should reject the insertion.
+
+Verification
+
+The database and tables were verified using:
+
+SHOW DATABASES;
+SHOW TABLES;
+DESCRIBE Departments;
+DESCRIBE Locations;
+DESCRIBE Employees;
+
+The inserted records were checked using:
+
+SELECT * FROM Departments;
+SELECT * FROM Locations;
 SELECT * FROM Employees;
-Displays the employee records.
-6. Conclusion
-This project demonstrates how MySQL can be used to create and manage an Employee Database using DDL commands and constraints. The three tables—Departments, Locations, and Employees—were created with appropriate relationships and data validation rules.
-The use of PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK, DEFAULT, and AUTO_INCREMENT constraints helps maintain data integrity and prevents invalid or duplicate information.
-The project also provided practical experience with database management commands such as CREATE, ALTER, RENAME, TRUNCATE, DROP, INSERT, and SELECT. Overall, the assignment demonstrates the fundamental concepts required to design a structured and reliable relational database using MySQL.
+Key Learning Outcomes
+
+Through this project, I learned:
+
+How to create and manage a MySQL database.
+How to create tables using SQL.
+How to modify existing table structures.
+How to establish relationships between tables.
+How to use different SQL constraints.
+How to validate data using CHECK constraints.
+How to prevent duplicate and NULL values.
+How to use primary and foreign keys.
+How to test database constraints.
+How to verify database and table structures using MySQL Workbench.
+Conclusion
+
+This project demonstrates the practical implementation of MySQL DDL commands and constraints in an Employee Database Management System.
+
+The database was successfully designed with three related tables: Departments, Locations, and Employees. Appropriate constraints were implemented to ensure data integrity and consistency.
+
+The project provided practical knowledge of database creation, table modification, relationships, data validation, and constraint testing using MySQL Workbench.
+

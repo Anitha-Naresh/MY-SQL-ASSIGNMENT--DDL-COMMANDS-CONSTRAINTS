@@ -163,51 +163,6 @@ FOREIGN KEY (department_id)
 REFERENCES Departments(department_id)
 FOREIGN KEY (location_id)
 REFERENCES Locations(location_id)
-Sample Data
-
-The following departments were inserted:
-
-Human Resources
-Finance
-Information Technology
-Marketing
-
-The following locations were inserted:
-
-Chennai
-Bangalore
-Hyderabad
-Mumbai
-
-Sample employees included:
-
-Employee ID	Employee Name	Designation	Salary
-101	Arun Kumar	Data Analyst	55,000
-102	Priya Sharma	HR Executive	48,000
-103	Rahul Singh	Financial Analyst	65,000
-104	Sneha Reddy	Marketing Executive	52,000
-105	Vikram Raj	Business Analyst	58,000
-Constraint Testing
-
-The following constraints were tested:
-
-Duplicate department name
-NULL department name
-Duplicate location name
-NULL employee name
-Invalid gender
-Employee age below 18
-Invalid department ID
-Default current date for hire date
-
-For example, the following query tests the UNIQUE constraint:
-
-INSERT INTO Departments
-(department_id, department_name)
-VALUES
-(5, 'Finance');
-
-Since Finance already exists, MySQL should reject the insertion.
 
 Verification
 
